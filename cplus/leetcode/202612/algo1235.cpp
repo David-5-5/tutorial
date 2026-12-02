@@ -26,4 +26,30 @@ public:
         return dp_p[n];
     }
     
+    int jobScheduling2(vector<int>& startTime, vector<int>& endTime, vector<int>& profit) {
+        // 参考题解写法
+        int n = startTime.size();
+        
+        vector<array<int, 3>> jobs(n);
+        for (int i=0; i<n; i++) {
+            jobs[i] = {endTime[i], startTime[i], profit[i]};
+        }
+        sort(jobs.begin(), jobs.end(), [](auto &a, auto &b) {
+            return a[0] < b[0];
+        });
+
+        // 容易理解，使用排序后的 endTime 进行二分
+        // sort(endTime.begin(), endTime.end());
+        vector<int> dp(n+1);
+        for (int i=0; i<n; i++) {
+            // 在多个元素中选择值进行大小比较
+            int j = upper_bound(jobs.begin(), jobs.begin()+i, array<int, 3>{jobs[i][1], INT_MAX}) - jobs.begin();
+            // 使用 endTime 进行二分
+            // int j = upper_bound(endTime.begin(), endTime.begin()+i, jobs[i][1]) - endTime.begin();
+            dp[i+1] = max(dp[i], dp[j] + jobs[i][2]);
+        }
+        
+        return dp[n];    
+    }
+
 };

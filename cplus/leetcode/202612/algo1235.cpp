@@ -52,4 +52,22 @@ public:
         return dp[n];    
     }
 
+    int jobScheduling3(vector<int>& startTime, vector<int>& endTime, vector<int>& profit) {
+        // 相对于 jobScheduling 去掉冗余 dp_t(n+1)
+        int n = startTime.size(), idx[n];
+        iota(idx, idx+n, 0);
+        sort(idx, idx + n, [&](int i, int j) {
+            return endTime[i] < endTime[j];
+        });
+        vector<int> dp(n+1);   // 去掉冗余 dp_t(n+1)
+        sort(endTime.begin(), endTime.end());
+        for (int i=0; i<n; i++) {
+            auto id = idx[i];
+            // 区间查找
+            auto j = upper_bound(endTime.begin(), endTime.begin()+i, startTime[id]) - endTime.begin();
+            dp[i+1] = max(dp[i], dp[j] + profit[id]);
+        }
+        
+        return dp[n];
+    }
 };

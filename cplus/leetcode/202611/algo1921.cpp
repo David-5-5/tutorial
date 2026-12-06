@@ -1,0 +1,25 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int eliminateMaximum(vector<int>& dist, vector<int>& speed) {
+        priority_queue<int, vector<int>, greater<>> pq;
+
+        int n = dist.size();
+        for (int i=0; i<n; i++) {
+            auto & d = dist[i], & s = speed[i];
+            pq.emplace((d + s - 1) / s);
+        }
+
+        int ans = 0;
+        for (int t=0; t<n; t++) {
+            auto mi = pq.top(); pq.pop();
+            if (mi > t) ans += 1;
+            else break;
+        }
+
+        return ans;
+    }
+
+};

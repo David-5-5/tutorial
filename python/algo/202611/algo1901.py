@@ -16,3 +16,14 @@ class Solution:
                 r = mid
             else: l = mid
 
+    def findPeakGrid2(self, mat: list[list[int]]) -> list[int]:
+        # 参考题解，为了避免越界在 [0, n-2] 之间二分
+        l, r = -1, len(mat) - 1
+        while l + 1 < r:
+            mid = (l + r) // 2
+            mx_val = max(mat[mid])
+            if mx_val < mat[mid+1][mat[mid].index(mx_val)]:
+                l = mid
+            else:
+                r = mid
+        return [r, mat[r].index(max(mat[r]))]

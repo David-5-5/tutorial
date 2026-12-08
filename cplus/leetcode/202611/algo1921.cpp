@@ -22,4 +22,21 @@ public:
         return ans;
     }
 
+    int eliminateMaximum2(vector<int>& dist, vector<int>& speed) {
+        int n = dist.size();
+        vector<int>  mins(n);
+        for (int i=0; i<n; i++) {
+            auto & d = dist[i], & s = speed[i];
+            mins[i] = (d + s - 1) / s;
+        }
+        sort(mins.begin(), mins.end());
+
+        int ans = 0;
+        for (int t=0; t<n; t++) {
+            if (mins[t] > t) ans += 1;
+            else break;
+        }
+
+        return ans;
+    }    
 };

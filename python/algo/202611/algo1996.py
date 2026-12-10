@@ -24,3 +24,13 @@ class Solution:
         return ans
 
 
+    def numberOfWeakCharacters2(self, properties: List[List[int]]) -> int:
+        properties.sort(key = lambda x: (-x[0], x[1])) # Att 递减 Def 递增
+
+        ans = max_def = 0
+        for _, def_  in properties:
+            if def_ < max_def:
+                ans += 1
+            else: max_def = def_
+
+        return ans

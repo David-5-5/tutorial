@@ -21,3 +21,20 @@ class Solution:
         
         return ans
 
+    def maxScoreIndices2(self, nums: List[int]) -> List[int]:
+        presum = best = 0
+        # ans 为历史最大值的下标
+        ans = [0]
+
+        for i, num in enumerate(nums):
+            if num == 0:
+                presum += 1
+                if presum > best:
+                    best = presum
+                    ans = [i + 1]
+                elif presum == best:
+                    ans.append(i + 1)
+            else:
+                presum -= 1
+        
+        return ans

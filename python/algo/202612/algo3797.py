@@ -36,3 +36,29 @@ class Solution:
 
         return sum(dp0[1]) % mod
 
+    def numberOfRoutes2(self, grid: List[str], d: int) -> int:
+        # 自行解答 DP + 前缀和优化 代码优化
+        mod = 10 **9 + 7
+        m, n = len(grid), len(grid[0])
+
+        pres, dp = [[0] * (n + 1) for _ in range(2)], [0] * n
+        
+        for j in range(m):
+            cur, prev = 0, 1
+            for i, v in enumerate(grid[j]):
+                if v == '.':
+                    if j == 0: dp[i] = 1
+                    else:
+                        l, r = max(0, i-d+1), min(n-1, i+d-1)
+                        dp[i] = pres[prev][r+1] - pres[prev][l]
+                else: dp[i] = 0
+                pres[cur][i+1] = pres[cur][i] + dp[i]
+
+            cur, prev = prev, cur
+            for i, v in enumerate(grid[j]):
+                if v == '.':
+                    l, r = max(0, i - d), min(n-1, i + d)
+                    dp[i] = pres[prev][r+1] - pres[prev][l]
+                pres[cur][i+1] = pres[cur][i] + dp[i]
+
+        return sum(dp) % mod

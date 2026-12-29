@@ -16,5 +16,13 @@ public:
         return ans;
     }
 
- 
+    long long minCost2(string s, vector<int>& cost) {
+        long long tot = 0; int n = s.length();
+        vector<long long> grps(26);
+        for (int i=0; i<n; i++) {
+            tot += cost[i];
+            grps[s[i]-'a'] += cost[i];
+        }
+        return tot - ranges::max(grps);
+    }    
 };

@@ -29,5 +29,25 @@ public:
         }
         return dp[n];
     }
-   
+
+    long long minArraySum2(vector<int>& nums, int k) {
+        // 自行解答 优化 minArraySum
+        // 去掉无效的 pos, [**关键点**] mn_dp[m] 记录 m = pres % k 出现过的最小的 dp[i+1]
+        // 用 mn_dp 使用 vector 替换 unordered_map
+        // 以 pres 前缀和变量 替换 前缀和数组
+        int n = nums.size(); long long pres = 0;
+        vector<long long> dp(n+1); vector<long long> mn_dp(k, -1); mn_dp[0] = 0;
+
+        for (int i=0; i<n; i++) {
+            pres += nums[i];
+            dp[i+1] = dp[i] + nums[i];
+            auto m = pres % k;
+            if (mn_dp[m] != -1) {
+                dp[i+1] = min(dp[i+1], mn_dp[m]);
+            }
+            mn_dp[m] = dp[i+1];         
+        }
+
+        return dp[n];
+    }    
 };
